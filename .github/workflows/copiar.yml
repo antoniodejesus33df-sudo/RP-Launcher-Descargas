@@ -12,6 +12,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          trap 'echo "::error::$(tail -c 800 log.txt | tr "\n" " ")"' ERR
+          exec > >(tee log.txt) 2>&1; set -eE
           O=antoniodejesus33df-sudo/RP-Launcher
           TAG=$(gh release view --repo $O --json tagName -q .tagName)
           gh release download "$TAG" --repo $O -p RP-Launcher.apk
