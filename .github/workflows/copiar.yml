@@ -15,4 +15,5 @@ jobs:
           O=antoniodejesus33df-sudo/RP-Launcher
           TAG=$(gh release view --repo $O --json tagName -q .tagName)
           gh release download "$TAG" --repo $O -p RP-Launcher.apk
-          gh release create "$TAG" RP-Launcher.apk --repo ${{ github.repository }} --title "RP Launcher ${TAG#apk-}" --notes "Versión ${TAG#apk-}"
+          DEST="$TAG"; [ "$TAG" = apk-97 ] && DEST=apk-97-1
+          gh release create "$DEST" RP-Launcher.apk --repo ${{ github.repository }} --title "RP Launcher ${TAG#apk-}" --notes "Versión ${TAG#apk-}"
